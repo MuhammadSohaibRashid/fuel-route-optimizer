@@ -51,9 +51,12 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
   const plan = JSON.parse(document.getElementById("plan-data").textContent);
-  const map = L.map("map");
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 18, attribution: "© OpenStreetMap contributors"
+  const coords = plan.route.geometry.coordinates.map(c => [c[1], c[0]]);
+  const map = L.map("map").fitBounds(coords, { padding: [30, 30] });
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    referrerPolicy: "strict-origin-when-cross-origin",
+    attribution: "© OpenStreetMap contributors"
   }).addTo(map);
   const line = L.geoJSON(plan.route.geometry, { style: { color: "#1c7ed6", weight: 5, opacity: 0.85 } }).addTo(map);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
